@@ -1,5 +1,38 @@
 # Install
 
+## Quick Start
+
+### Requirements
+
+- Docker
+- Bash and standard Linux command-line tools
+
+Install the wrapper script from a cloned copy of this repository:
+
+```sh
+mkdir -p ~/.local/bin
+install -m 755 scritps/yt-pl-sync ~/.local/bin/yt-pl-sync
+```
+
+Ensure `~/.local/bin` is in your `PATH`, then create or open a directory that
+will contain only the playlist's MP3 files:
+
+```sh
+mkdir -p ~/Music/my-playlist
+cd ~/Music/my-playlist
+yt-pl-sync
+```
+
+On the first run, enter the playlist URL when prompted. The tool saves it in
+`.yt-playlist-sync-mp3.config`, downloads the playlist, and reuses that URL on
+future runs.
+
+> [!WARNING]
+> Before starting Docker, the wrapper lists all non-MP3 files below the current
+> directory, except its configuration file, and offers to delete them. Answer
+> `n` unless the directory is dedicated to this tool and those files are safe
+> to remove.
+
 ## Run Docker Directly
 
 The wrapper is optional. To run the published image directly in the current
